@@ -1,0 +1,42 @@
+13:49:39  INFO      run_pipeline  ============================================================
+13:49:39  INFO      run_pipeline  NBA Player DNA — Pipeline Start
+13:49:39  INFO      run_pipeline  ============================================================
+13:49:50  INFO      run_pipeline  Stage 5/6 — Feature engineering
+13:49:50  INFO      ml.features  Loading raw stats from database...
+13:49:50  INFO      ml.features  Loaded 1006 player-seasons (477 unique players, 3 seasons).
+13:49:50  INFO      ml.features  Engineering features...
+13:49:50  INFO      ml.features  All 15 features ready.
+13:49:50  INFO      ml.features  Clipping outliers...
+13:49:50  INFO      ml.features  Scaled 1006 rows × 15 features. Post-scaling mean: 0.0000 (target: 0.0).
+13:49:50  INFO      ml.features  Wrote 1006 rows to feature_matrix table.
+13:49:50  INFO      ml.features  Saved: feature_matrix_scaled.csv, feature_matrix_raw.csv, scaler.pkl
+13:49:52  INFO      run_pipeline  Stage 6/6 — PCA + K-Means clustering
+13:49:52  INFO      ml.clustering  Loaded 1006 player-seasons × 15 features.
+13:49:52  INFO      ml.clustering  Running PCA...
+13:49:52  INFO      ml.clustering    95% variance captured at 9 components.
+13:49:52  INFO      ml.clustering    2D PCA captures 52.2% of total variance.
+13:49:52  INFO      ml.clustering    Saved pca_model.pkl.
+13:49:52  INFO      ml.clustering  Using K=8  (override).
+13:49:52  INFO      ml.clustering  Fitting K-Means with K=8, n_init=20...
+13:49:55  INFO      ml.clustering    Inertia:    7155.00
+13:49:55  INFO      ml.clustering    Silhouette: 0.1468
+13:49:55  INFO      ml.clustering    Cluster 0: 88 players
+13:49:55  INFO      ml.clustering    Cluster 1: 111 players
+13:49:55  INFO      ml.clustering    Cluster 2: 225 players
+13:49:55  INFO      ml.clustering    Cluster 3: 65 players
+13:49:55  INFO      ml.clustering    Cluster 4: 185 players
+13:49:55  INFO      ml.clustering    Cluster 5: 71 players
+13:49:55  INFO      ml.clustering    Cluster 6: 150 players
+13:49:55  INFO      ml.clustering    Cluster 7: 111 players
+13:49:55  INFO      ml.clustering    Saved kmeans_model.pkl.
+13:49:55  INFO      ml.clustering  Saved 1006 player-season assignments to player_archetypes.
+13:49:55  INFO      ml.clustering  Saved: centroids.csv, cluster_assignments.csv.
+13:49:55  INFO      run_pipeline  Running post-pipeline validation...
+13:49:55  INFO      run_pipeline  All validation checks passed.
+13:49:55  INFO      run_pipeline  ============================================================
+13:49:55  INFO      run_pipeline  Pipeline complete in 0.3 minutes.
+13:49:55  INFO      run_pipeline  K=8 archetypes identified.
+13:49:55  INFO      run_pipeline  Next: run archetype labeling, then launch the dashboard.
+13:49:55  INFO      run_pipeline    python scripts/day6_archetypes_and_fit.py
+13:49:55  INFO      run_pipeline    streamlit run dashboard/app.py
+13:49:55  INFO      run_pipeline  ============================================================
